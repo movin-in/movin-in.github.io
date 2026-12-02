@@ -223,7 +223,7 @@ export async function setLang(lang, keepQueryParam = true) {
 export async function loadInitialLanguage() {
   const params = new URLSearchParams(window.location.search)
   const urlLang = params.get('lang')
-  let storedLang = null
+  let storedLang
   try {
     storedLang = localStorage.getItem('lang')
   } catch {
