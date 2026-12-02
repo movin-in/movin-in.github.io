@@ -247,3 +247,37 @@ export async function loadInitialLanguage() {
     document.documentElement.removeAttribute('data-loading')
   }
 }
+
+/**
+ * Wrapper around window.location.assign for testability in jsdom.
+ * @type {{ assign: (url: string) => void }}
+ */
+export const navigation = {
+  assign: (url) => window.location.assign(url),
+}
+
+/**
+ * Persists the selected language and reloads the page with `?lang=<targetLang>`
+ * (or clean `/` for English) so analytics registers a distinct pageview.
+ *
+ * @param {string} lang - Language code to switch to.
+ * @returns {void}
+ */
+export function switchLang(lang) {
+  const targetLang = supportedLangs.includes(lang) ? lang : 'en'
+  try {
+    localStorage.setItem('lang', targetLang)
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+
+  const url = new URL(window.location.href)
+  if (targetLang === 'en') {
+    url.searchParams.delete('lang')
+  } else {
+    url.searchParams.set('lang', targetLang)
+  }
+  url.hash = ''
+
+  navigation.assign(url.toString())
+}

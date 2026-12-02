@@ -54,12 +54,12 @@ export function initHamburgerMenu() {
 
 /**
  * Initializes the language selection menu.
- * Toggles the language menu visibility, sets the selected language,
+ * Toggles the language menu visibility, switches the selected language,
  * and closes the menu when clicking outside.
- * 
- * @param {function(string): Promise<void>} setLang - Async function to change the app language.
+ *
+ * @param {function(string): void} switchLang - Function to switch language and reload.
  */
-export function initLanguageMenu(setLang) {
+export function initLanguageMenu(switchLang) {
   const langToggle = document.getElementById('lang-toggle')
   const langMenu = document.getElementById('lang-menu')
 
@@ -72,20 +72,14 @@ export function initLanguageMenu(setLang) {
   })
 
   langMenu.querySelectorAll('button').forEach(item => {
-    item.addEventListener('click', async () => {
+    item.addEventListener('click', () => {
       const lang = item.getAttribute('data-lang')
-      if (lang) {
-        await setLang(lang)
-      }
       langToggle.setAttribute('aria-expanded', 'false')
       langMenu.hidden = true
 
-      // Also close mobile hamburger menu on language change
-      // if (hamburger && nav && nav.classList.contains('active')) {
-      //   hamburger.setAttribute('aria-expanded', 'false')
-      //   hamburger.classList.remove('active')
-      //   nav.classList.remove('active')
-      // }
+      if (lang && lang !== window.currentLang) {
+        switchLang(lang)
+      }
     })
   })
 
