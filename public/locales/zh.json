@@ -97,7 +97,7 @@
   "privacy.contactForm.heading": "联系表单",
   "privacy.contactForm.desc": "当您通过<a href=\"/#contact\">联系我们</a>部分提交消息时，您的姓名、电子邮件地址和消息内容将由 <a href=\"https://formspree.io/legal/privacy-policy\" target=\"_blank\" rel=\"noopener noreferrer\">Formspree</a> 处理，仅用于传递您的咨询并方便我们回复。",
   "privacy.hosting.heading": "托管与外部链接",
-  "privacy.hosting.desc": "本网站托管在 <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Pages</a> 上，其可能会收集标准技术请求日志（例如 IP 地址和浏览器用户代理）以维护安全性和可靠性。本网站页面还包含指向外部服务（例如 GitHub、Docker Hub、PayPal 和 Buy Me a Coffee）的链接，这些服务受其各自的隐私政策约束。",
+  "privacy.hosting.desc": "本网站托管在 <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Pages</a> 上，其可能会收集标准技术请求日志（例如 IP 地址和浏览器用户代理）以维护安全性和可靠性。本网站页面还包含指向外部服务（例如 GitHub、PayPal 和 Buy Me a Coffee）的链接，这些服务受其各自的隐私政策约束。",
   "privacy.questions.heading": "问题咨询",
   "privacy.questions.desc": "如果您对本隐私政策有任何疑问，可以通过<a href=\"/#contact\">联系我们</a>部分与我们联系，或在 <a href=\"https://github.com/aelassas/movin-in/issues\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> 上提交 Issue。"
 }

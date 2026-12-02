@@ -97,7 +97,7 @@
   "privacy.contactForm.heading": "お問い合わせフォーム",
   "privacy.contactForm.desc": "<a href=\"/#contact\">お問い合わせ</a>セクションからメッセージを送信すると、お名前、メールアドレス、メッセージ内容は、お問い合わせの配信および返信のみを目的として <a href=\"https://formspree.io/legal/privacy-policy\" target=\"_blank\" rel=\"noopener noreferrer\">Formspree</a> によって処理されます。",
   "privacy.hosting.heading": "ホスティングと外部リンク",
-  "privacy.hosting.desc": "本ウェブサイトは <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Pages</a> でホストされており、セキュリティと信頼性の維持のために標準的な技術リクエストログ（IP アドレスやブラウザのユーザーエージェントなど）を収集する場合があります。また、本サイト内のページには独自のプライバシーポリシーの下で運営される外部サービス（GitHub、Docker Hub、PayPal、Buy Me a Coffee など）へのリンクが含まれています。",
+  "privacy.hosting.desc": "本ウェブサイトは <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Pages</a> でホストされており、セキュリティと信頼性の維持のために標準的な技術リクエストログ（IP アドレスやブラウザのユーザーエージェントなど）を収集する場合があります。また、本サイト内のページには独自のプライバシーポリシーの下で運営される外部サービス（GitHub、PayPal、Buy Me a Coffee など）へのリンクが含まれています。",
   "privacy.questions.heading": "お問い合わせ",
   "privacy.questions.desc": "本プライバシーポリシーに関するご質問は、<a href=\"/#contact\">お問い合わせ</a>セクションからご連絡いただくか、<a href=\"https://github.com/aelassas/movin-in/issues\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> で Issue を作成してください。"
 }
