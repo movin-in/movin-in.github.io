@@ -1,30 +1,228 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://movin-in.github.io/</loc>
-  </url>
-  <url>
-    <loc>https://movin-in.github.io/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://movin-in.github.io/?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://movin-in.github.io/?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://movin-in.github.io/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://movin-in.github.io/?lang=pt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://movin-in.github.io/?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://movin-in.github.io/?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://movin-in.github.io/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://movin-in.github.io/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/privacy/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/privacy/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/privacy/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/privacy/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/privacy/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/privacy/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/privacy/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/privacy/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://movin-in.github.io/privacy/?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/privacy/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/privacy/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/privacy/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/privacy/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/privacy/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/privacy/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/privacy/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/privacy/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://movin-in.github.io/privacy/?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/privacy/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/privacy/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/privacy/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/privacy/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/privacy/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/privacy/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/privacy/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/privacy/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://movin-in.github.io/privacy/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/privacy/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/privacy/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/privacy/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/privacy/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/privacy/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/privacy/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/privacy/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/privacy/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://movin-in.github.io/privacy/?lang=pt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/privacy/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/privacy/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/privacy/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/privacy/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/privacy/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/privacy/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/privacy/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/privacy/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://movin-in.github.io/privacy/?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/privacy/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/privacy/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/privacy/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/privacy/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/privacy/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/privacy/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/privacy/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/privacy/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://movin-in.github.io/privacy/?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/privacy/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/privacy/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/privacy/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/privacy/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/privacy/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/privacy/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/privacy/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/privacy/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://movin-in.github.io/privacy/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://movin-in.github.io/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://movin-in.github.io/privacy/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://movin-in.github.io/privacy/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://movin-in.github.io/privacy/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://movin-in.github.io/privacy/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://movin-in.github.io/privacy/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://movin-in.github.io/privacy/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://movin-in.github.io/privacy/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://movin-in.github.io/privacy/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>
