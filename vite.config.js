@@ -6,6 +6,30 @@ import { createHtmlPlugin } from 'vite-plugin-html'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
 /**
+ * Rewrites trailing-slash directory requests (e.g. `/privacy/`) to `/privacy/index.html`
+ * before `vite-plugin-html` runs history fallback in the Vite dev server.
+ */
+function trailingSlashHtmlPlugin() {
+  return {
+    name: 'trailing-slash-html',
+    enforce: 'pre',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const [pathname, query] = (req.url || '').split('?')
+        if (pathname && pathname !== '/' && pathname.endsWith('/')) {
+          const rewritten = `${pathname}index.html${query ? `?${query}` : ''}`
+          req.url = rewritten
+          if (req.originalUrl) {
+            req.originalUrl = rewritten
+          }
+        }
+        next()
+      })
+    },
+  }
+}
+
+/**
  * Prevents light/dark theme flash (FOUC) by setting `data-theme` synchronously in <head>.
  */
 function injectThemeHead() {
@@ -61,6 +85,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        privacy: resolve(__dirname, 'privacy/index.html'),
       },
     },
     minify: 'terser',
@@ -92,6 +117,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    trailingSlashHtmlPlugin(),
     injectThemeHead(),
     injectI18nHead(),
     createHtmlPlugin({

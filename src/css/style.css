@@ -32,13 +32,18 @@
   --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.09);
   --border-radius: 6px;
   --max-width: 1200px;
+
+  --cookie-notice-bg: #ffffff;
+  --cookie-notice-text: #1f2328;
+  --cookie-notice-border: #d0d7de;
+  --cookie-notice-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 [data-theme="dark"] {
   --background: #17191d;
   --background-dark: #0f1114;
   --card-bg: #1e2127;
-  --text: #e6e8eb;
+  --text: #d6d8db;
   --primary: #f1f2f4;
   --primary-dark: #fafafa;
   --primary-hover: #c9ced6;
@@ -66,6 +71,11 @@
   --border: #2c3038;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+
+  --cookie-notice-bg: #161b22;
+  --cookie-notice-text: #e6edf3;
+  --cookie-notice-border: #30363d;
+  --cookie-notice-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 
 * {
@@ -553,6 +563,24 @@ section h3 {
   text-align: center;
 }
 
+.privacy-page h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.privacy-page h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem 0;
+  text-align: left;
+}
+
+.privacy-page ul {
+  margin: 0.5rem 0 0 2rem;
+}
+
 /* About Section */
 .about-section {
   padding: 3rem 1.5rem;
@@ -988,4 +1016,62 @@ footer a {
   #features ul {
     grid-template-columns: 1fr;
   }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cookie-notice {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.925rem;
+
+  background-color: var(--cookie-notice-bg);
+  color: var(--cookie-notice-text);
+  border-color: var(--cookie-notice-border);
+  box-shadow: var(--cookie-notice-shadow);
+}
+
+.cookie-notice[hidden] {
+  display: none;
+}
+
+.cookie-notice p {
+  margin: 0;
+}
+
+.cookie-notice a {
+  text-decoration: underline;
+}
+
+.cookie-notice button {
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cookie-notice button:hover {
+  opacity: 0.95;
 }

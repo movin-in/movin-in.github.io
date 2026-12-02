@@ -36,3 +36,6 @@ deno.jsonc
 
 # Lighthouse 
 .lighthouseci
+
+# Archive files
+*.zip

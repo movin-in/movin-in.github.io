@@ -3,7 +3,7 @@
     "collect": {
       "staticDistDir": "./dist",
       "url": [
-        "/index.html"
+        "/index.html", "/privacy/index.html"
       ],
       "numberOfRuns": 1
     },

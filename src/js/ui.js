@@ -202,3 +202,31 @@ export function updateFooterYear() {
     yearElem.textContent = new Date().getFullYear()
   }
 }
+
+/**
+ * Initializes the dismissible cookie notice banner.
+ */
+export function initCookieNotice() {
+  const notice = document.getElementById('cookie-notice')
+  const okBtn = document.getElementById('cookie-notice-ok')
+  if (!notice || !okBtn) return
+
+  const storageKey = 'cookie-notice-dismissed'
+  try {
+    if (localStorage.getItem(storageKey) === 'true') {
+      notice.hidden = true
+      return
+    }
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+
+  okBtn.addEventListener('click', () => {
+    notice.hidden = true
+    try {
+      localStorage.setItem(storageKey, 'true')
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  })
+}

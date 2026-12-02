@@ -66,11 +66,13 @@
 
       <nav aria-label="Primary navigation">
         <ul>
-          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="/" data-i18n="nav.home">Home</a></li>
           <li><a href="#demo" data-i18n="nav.demo">Demo</a></li>
           <li><a href="#support" data-i18n="nav.support">Support</a></li>
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-          <li><a href="https://github.com/aelassas/movinin/wiki" target="_blank" rel="noopener noreferrer">Docs</a>
+          <li>
+            <a href="https://github.com/aelassas/movinin/wiki" target="_blank" rel="noopener noreferrer"
+              data-i18n="nav.docs">Docs</a>
           </li>
         </ul>
         <ul class="nav-right">
@@ -345,11 +347,18 @@
       <p>&copy; <span id="year"></span> Movin' In <span data-i18n="footer.by">by</span> <a href="https://wexdev.com/"
           target="_blank">Akram El
           Assas</a>.
-        <span data-i18n="footer.copyright">All
-          rights reserved.</span>
+        <span data-i18n="footer.copyright">All rights reserved.</span>
+        <a href="/privacy/" data-i18n="footer.privacy">Privacy</a>
       </p>
     </div>
   </footer>
+
+  <section id="cookie-notice" class="cookie-notice" aria-label="Cookie notice" data-i18n-aria-label="cookie.ariaLabel">
+    <p data-i18n="cookie.message">
+      This site uses cookies. <a href="/privacy/">Learn more<span class="sr-only"> about our privacy policy</span></a>.
+    </p>
+    <button id="cookie-notice-ok" type="button" data-i18n="cookie.ok">OK</button>
+  </section>
 
   <script type="module" src="/src/js/main.js"></script>
 </body>

@@ -33,9 +33,8 @@ const CACHE_TTL = 10 * 60 * 1000
 
 /**
  * Applies the given translations to all elements with
- * `data-i18n` and `data-i18n-placeholder` attributes.
- * For `data-i18n`, sets `textContent` or `innerHTML` based on content.
- * For `data-i18n-placeholder`, sets the placeholder attribute.
+ * `data-i18n`, `data-i18n-placeholder`, `data-i18n-aria-label`,
+ * and `data-i18n-content` attributes.
  *
  * @param {Object.<string,string>} translations
  */
@@ -62,6 +61,24 @@ export function applyTranslations(translations) {
     const translation = translations[key]
     if (translation) {
       el.setAttribute('placeholder', translation)
+    }
+  })
+
+  // Apply translations for aria-label attributes
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+    const key = el.getAttribute('data-i18n-aria-label')
+    const translation = translations[key]
+    if (translation) {
+      el.setAttribute('aria-label', translation)
+    }
+  })
+
+  // Apply translations for meta content attributes
+  document.querySelectorAll('[data-i18n-content]').forEach(el => {
+    const key = el.getAttribute('data-i18n-content')
+    const translation = translations[key]
+    if (translation) {
+      el.setAttribute('content', translation)
     }
   })
 }
@@ -142,17 +159,14 @@ export async function setLang(lang, keepQueryParam = true) {
   const targetLang = supportedLangs.includes(lang) ? lang : 'en'
 
   try {
-    // Persist selected language in local storage
     try {
       localStorage.setItem('lang', targetLang)
     } catch {
       // Ignore storage errors in restricted contexts
     }
 
-    // Update the document's <html lang="..."> attribute
     document.documentElement.lang = targetLang
 
-    // Load translations from cache or fetch from server
     let translations = getCachedTranslations(targetLang)
 
     if (!translations) {
@@ -162,13 +176,9 @@ export async function setLang(lang, keepQueryParam = true) {
       setCachedTranslations(targetLang, translations)
     }
 
-    // Apply translations to the current page
     applyTranslations(translations)
-
-    // Store current language globally
     window.currentLang = targetLang
 
-    // Set the document <title> using i18n key if available
     const titleEl = document.querySelector('title')
     const titleKey = titleEl?.getAttribute('data-i18n')
     if (titleEl) {
@@ -179,13 +189,12 @@ export async function setLang(lang, keepQueryParam = true) {
       }
     }
 
-    // Update <meta name="description"> content for localized SEO indexing
     const metaDesc = document.querySelector('meta[name="description"]')
-    if (metaDesc && translations['website.description']) {
-      metaDesc.setAttribute('content', translations['website.description'])
+    const descKey = metaDesc?.getAttribute('data-i18n-content') || 'website.description'
+    if (metaDesc && translations[descKey]) {
+      metaDesc.setAttribute('content', translations[descKey])
     }
 
-    // Update URL query param `?lang=xx` without reloading the page
     const url = new URL(window.location.href)
     if (keepQueryParam && targetLang !== 'en') {
       url.searchParams.set('lang', targetLang)
@@ -194,23 +203,59 @@ export async function setLang(lang, keepQueryParam = true) {
     }
     window.history.replaceState({}, '', url)
 
-    // Create or update <link rel="canonical"> dynamically
     let canonicalEl = document.querySelector('link[rel="canonical"]')
     if (!canonicalEl) {
       canonicalEl = document.createElement('link')
       canonicalEl.setAttribute('rel', 'canonical')
       document.head.appendChild(canonicalEl)
     }
+    const pathname = window.location.pathname.endsWith('/')
+      ? window.location.pathname
+      : `${window.location.pathname}/`
+    const pageUrl = `https://movin-in.github.io${pathname}`
     const canonicalUrl = keepQueryParam && targetLang !== 'en'
-      ? `https://movin-in.github.io/?lang=${targetLang}`
-      : 'https://movin-in.github.io/'
+      ? `${pageUrl}?lang=${targetLang}`
+      : pageUrl
     canonicalEl.setAttribute('href', canonicalUrl)
 
-    // Visually highlight the selected language in the UI
     highlightSelectedLang(targetLang)
   } catch (err) {
     console.error(`Failed to load ${targetLang} translations:`, err)
   }
+}
+
+/**
+ * Wrapper around window.location.assign for testability in jsdom.
+ * @type {{ assign: (url: string) => void }}
+ */
+export const navigation = {
+  assign: (url) => window.location.assign(url),
+}
+
+/**
+ * Persists the selected language and reloads the page with `?lang=<targetLang>`
+ * (or clean path for English).
+ *
+ * @param {string} lang - Language code to switch to.
+ * @returns {void}
+ */
+export function switchLang(lang) {
+  const targetLang = supportedLangs.includes(lang) ? lang : 'en'
+  try {
+    localStorage.setItem('lang', targetLang)
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+
+  const url = new URL(window.location.href)
+  if (targetLang === 'en') {
+    url.searchParams.delete('lang')
+  } else {
+    url.searchParams.set('lang', targetLang)
+  }
+  url.hash = ''
+
+  navigation.assign(url.toString())
 }
 
 /**
@@ -246,38 +291,4 @@ export async function loadInitialLanguage() {
   } finally {
     document.documentElement.removeAttribute('data-loading')
   }
-}
-
-/**
- * Wrapper around window.location.assign for testability in jsdom.
- * @type {{ assign: (url: string) => void }}
- */
-export const navigation = {
-  assign: (url) => window.location.assign(url),
-}
-
-/**
- * Persists the selected language and reloads the page with `?lang=<targetLang>`
- * (or clean `/` for English) so analytics registers a distinct pageview.
- *
- * @param {string} lang - Language code to switch to.
- * @returns {void}
- */
-export function switchLang(lang) {
-  const targetLang = supportedLangs.includes(lang) ? lang : 'en'
-  try {
-    localStorage.setItem('lang', targetLang)
-  } catch {
-    // Ignore storage errors in restricted contexts
-  }
-
-  const url = new URL(window.location.href)
-  if (targetLang === 'en') {
-    url.searchParams.delete('lang')
-  } else {
-    url.searchParams.set('lang', targetLang)
-  }
-  url.hash = ''
-
-  navigation.assign(url.toString())
 }
