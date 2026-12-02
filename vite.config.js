@@ -5,6 +5,53 @@ import { createHtmlPlugin } from 'vite-plugin-html'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
+/**
+ * Prevents light/dark theme flash (FOUC) by setting `data-theme` synchronously in <head>.
+ */
+function injectThemeHead() {
+  return {
+    name: 'inject-theme-head',
+    enforce: 'post',
+    transformIndexHtml() {
+      return [
+        {
+          tag: 'script',
+          attrs: {},
+          children: '(function(){try{var t=localStorage.getItem(\'theme\')||\'light\';document.documentElement.setAttribute(\'data-theme\',t);}catch(e){document.documentElement.setAttribute(\'data-theme\',\'light\');}})();',
+          injectTo: 'head',
+        },
+      ]
+    },
+  }
+}
+
+/**
+ * Prevents language blink by hiding translatable text (`data-loading`) before first paint
+ * whenever `?lang=` or `localStorage.lang` resolves to a non-English supported locale.
+ */
+function injectI18nHead() {
+  return {
+    name: 'inject-i18n-head',
+    enforce: 'post',
+    transformIndexHtml() {
+      return [
+        {
+          tag: 'style',
+          attrs: {},
+          children: 'html[data-loading] [data-i18n]{visibility:hidden;}',
+          injectTo: 'head',
+        },
+        {
+          tag: 'script',
+          attrs: {},
+          children: '(function(){try{var s=[\'en\',\'fr\',\'de\',\'es\',\'it\',\'pt\',\'zh\',\'ja\'];var p=new URLSearchParams(window.location.search).get(\'lang\');var l=s.indexOf(p)!==-1?p:localStorage.getItem(\'lang\');if(l&&l!==\'en\'&&s.indexOf(l)!==-1){document.documentElement.lang=l;document.documentElement.setAttribute(\'data-loading\',\'\');}}catch(e){}})();',
+          injectTo: 'head',
+        },
+      ]
+    },
+  }
+}
+
 export default defineConfig({
   base: '/',
   root: '.',
@@ -15,7 +62,6 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
       },
-      // No manualChunks — let Rollup handle code splitting automatically
     },
     minify: 'terser',
     terserOptions: {
@@ -46,6 +92,8 @@ export default defineConfig({
     },
   },
   plugins: [
+    injectThemeHead(),
+    injectI18nHead(),
     createHtmlPlugin({
       minify: {
         removeComments: true,

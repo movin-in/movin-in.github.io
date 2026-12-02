@@ -7,8 +7,17 @@
 export function initHamburgerMenu() {
   const hamburger = document.querySelector('.hamburger')
   const nav = document.querySelector('nav')
+  const langToggle = document.getElementById('lang-toggle')
+  const langMenu = document.getElementById('lang-menu')
 
   if (!hamburger || !nav) return
+
+  const closeLangMenu = () => {
+    if (langToggle && langMenu) {
+      langToggle.setAttribute('aria-expanded', 'false')
+      langMenu.hidden = true
+    }
+  }
 
   const closeMenu = () => {
     hamburger.setAttribute('aria-expanded', 'false')
@@ -18,6 +27,7 @@ export function initHamburgerMenu() {
 
   hamburger.addEventListener('click', (e) => {
     e.stopPropagation()
+    closeLangMenu()
     const expanded = hamburger.getAttribute('aria-expanded') === 'true'
     hamburger.setAttribute('aria-expanded', !expanded)
     hamburger.classList.toggle('active')
@@ -32,13 +42,6 @@ export function initHamburgerMenu() {
       }
     })
   })
-
-  // Close menu when clicking outside
-  // document.addEventListener('click', (e) => {
-  //   if (nav.classList.contains('active') && !nav.contains(e.target) && !hamburger.contains(e.target)) {
-  //     closeMenu()
-  //   }
-  // })
 
   // Close menu on Escape key press
   document.addEventListener('keydown', (e) => {
@@ -123,7 +126,7 @@ export function initThemeToggle() {
     }
   }
 
-  const savedTheme = localStorage.getItem('theme') || 'light'
+  const savedTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('theme') || 'light'
   document.documentElement.setAttribute('data-theme', savedTheme)
   updateToggleIcon(savedTheme)
 

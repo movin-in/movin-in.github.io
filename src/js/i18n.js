@@ -15,7 +15,7 @@ window.currentLang = 'en'
  * List of supported language codes.
  * @type {string[]}
  */
-export const supportedLangs = ['en', 'fr', 'de', 'es', 'pt', 'it', 'zh', 'ja']
+export const supportedLangs = ['en', 'fr', 'de', 'es', 'it', 'pt', 'zh', 'ja']
 
 /**
  * The key used to store language translations in sessionStorage.
@@ -131,35 +131,42 @@ function highlightSelectedLang(lang) {
 /**
  * Changes the website language to the specified `lang`,
  * fetches corresponding translation JSON,
- * applies translations, updates page title and URL,
+ * applies translations, updates page title, canonical link, and URL,
  * and highlights the selected language button.
  *
  * @param {string} lang - Language code to switch to.
+ * @param {boolean} [keepQueryParam=true] - Whether to include `?lang=xx` in the address bar.
  * @returns {Promise<void>}
  */
-export async function setLang(lang) {
+export async function setLang(lang, keepQueryParam = true) {
+  const targetLang = supportedLangs.includes(lang) ? lang : 'en'
+
   try {
     // Persist selected language in local storage
-    localStorage.setItem('lang', lang)
+    try {
+      localStorage.setItem('lang', targetLang)
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
 
     // Update the document's <html lang="..."> attribute
-    document.documentElement.lang = lang
+    document.documentElement.lang = targetLang
 
     // Load translations from cache or fetch from server
-    let translations = getCachedTranslations(lang)
+    let translations = getCachedTranslations(targetLang)
 
     if (!translations) {
-      const res = await fetch(`${base}locales/${lang}.json`)
+      const res = await fetch(`${base}locales/${targetLang}.json`)
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       translations = await res.json()
-      setCachedTranslations(lang, translations)
+      setCachedTranslations(targetLang, translations)
     }
 
     // Apply translations to the current page
     applyTranslations(translations)
 
     // Store current language globally
-    window.currentLang = lang
+    window.currentLang = targetLang
 
     // Set the document <title> using i18n key if available
     const titleEl = document.querySelector('title')
@@ -179,45 +186,64 @@ export async function setLang(lang) {
     }
 
     // Update URL query param `?lang=xx` without reloading the page
-    const url = new URL(window.location)
-    url.searchParams.set('lang', lang)
+    const url = new URL(window.location.href)
+    if (keepQueryParam && targetLang !== 'en') {
+      url.searchParams.set('lang', targetLang)
+    } else {
+      url.searchParams.delete('lang')
+    }
     window.history.replaceState({}, '', url)
 
-    // Update <link rel="canonical"> so each language variant is self-canonicalized for indexing
-    const canonicalEl = document.querySelector('link[rel="canonical"]')
-    if (canonicalEl) {
-      const canonicalUrl = `https://movin-in.github.io/?lang=${lang}`
-      canonicalEl.setAttribute('href', canonicalUrl)
+    // Create or update <link rel="canonical"> dynamically
+    let canonicalEl = document.querySelector('link[rel="canonical"]')
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link')
+      canonicalEl.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonicalEl)
     }
+    const canonicalUrl = keepQueryParam && targetLang !== 'en'
+      ? `https://movin-in.github.io/?lang=${targetLang}`
+      : 'https://movin-in.github.io/'
+    canonicalEl.setAttribute('href', canonicalUrl)
 
     // Visually highlight the selected language in the UI
-    highlightSelectedLang(lang)
+    highlightSelectedLang(targetLang)
   } catch (err) {
-    console.error(`Failed to load ${lang} translations:`, err)
+    console.error(`Failed to load ${targetLang} translations:`, err)
   }
 }
 
 /**
  * Loads the initial language based on URL `lang` parameter,
  * then localStorage, falling back to English ('en').
- * Shows a loading indicator while fetching.
+ * Ensures `data-loading` is always removed after initialization.
  *
  * @returns {Promise<void>}
  */
 export async function loadInitialLanguage() {
-  document.documentElement.setAttribute('data-loading', '')
-
   const params = new URLSearchParams(window.location.search)
   const urlLang = params.get('lang')
-  const storedLang = localStorage.getItem('lang')
+  let storedLang = null
+  try {
+    storedLang = localStorage.getItem('lang')
+  } catch {
+    storedLang = null
+  }
 
-  const lang = supportedLangs.includes(urlLang)
+  const hasUrlLang = supportedLangs.includes(urlLang)
+  const lang = hasUrlLang
     ? urlLang
     : supportedLangs.includes(storedLang)
       ? storedLang
       : 'en'
 
-  await setLang(lang)
+  if (lang !== 'en') {
+    document.documentElement.setAttribute('data-loading', '')
+  }
 
-  document.documentElement.removeAttribute('data-loading')
+  try {
+    await setLang(lang, hasUrlLang)
+  } finally {
+    document.documentElement.removeAttribute('data-loading')
+  }
 }
