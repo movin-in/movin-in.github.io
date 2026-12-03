@@ -362,6 +362,7 @@ nav a:focus {
   header {
     position: static;
     background: var(--background);
+    background-image: radial-gradient(900px 500px at 10% -10%, var(--bg-glow-1), transparent 60%), radial-gradient(800px 500px at 100% 0%, var(--bg-glow-2), transparent 60%);
     padding: 0.75rem 0;
   }
 
@@ -435,7 +436,6 @@ nav a:focus {
     display: none;
     flex-direction: column;
     width: 100%;
-    background: var(--background);
     padding: 1rem 0;
     align-items: flex-start;
     border-top: 1px solid var(--border);
