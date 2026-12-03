@@ -1,5 +1,7 @@
 :root {
-  --background: #F7F7F4;
+  --background: #f3f3f4;
+  --bg-glow-1: #787d8724;
+  --bg-glow-2: #96969b1f;
   --background-dark: #ffffff;
   --card-bg: #fff;
   --text: #1f2933;
@@ -30,7 +32,7 @@
   --border: #e5e9f0;
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
   --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.09);
-  --border-radius: 6px;
+  --border-radius: 4px;
   --max-width: 1200px;
 
   --cookie-notice-bg: #ffffff;
@@ -40,19 +42,21 @@
 }
 
 [data-theme="dark"] {
-  --background: #17191d;
+  --background: #0b0b0e;
+  --bg-glow-1: #c8c8d214;
+  --bg-glow-2: #a0a0aa0f;
   --background-dark: #0f1114;
   --card-bg: #1e2127;
   --text: #d6d8db;
   --primary: #f1f2f4;
-  --primary-dark: #fafafa;
+  --primary-dark: #d7d7d9;
   --primary-hover: #c9ced6;
   --primary-light: rgba(96, 165, 250, 0.12);
   --secondary: #6cb0ff;
   --accent: #60a5fa;
   --accent-soft: rgba(96, 165, 250, 0.14);
   --accent-glow: rgba(96, 165, 250, 0.18);
-  --feature-accent: #60a5fa;
+  --feature-accent: #a1a7b0;
   --feature-accent-soft: rgba(96, 165, 250, 0.16);
   --muted: #a1a7b0;
   --lang-text-bg: #1e2127;
@@ -61,7 +65,7 @@
   --lang-text-selected: #0f1114;
   --lang-border: #343841;
   --lang-secondary: #f1f2f4;
-  --btn-bg: #f1f2f4;
+  --btn-bg: #e7e7e9;
   --btn-text: #0f1114;
   --btn-outline-border: #40454f;
   --input-bg: #14161a;
@@ -494,6 +498,7 @@ nav a:focus {
 /* Hero Section */
 .hero {
   background: var(--background);
+  background-image: radial-gradient(900px 500px at 10% -10%, var(--bg-glow-1), transparent 60%), radial-gradient(800px 500px at 100% 0%, var(--bg-glow-2), transparent 60%);
   padding: 14rem 2rem 8rem;
   text-align: center;
   border-bottom: 1px solid var(--border);
@@ -592,7 +597,8 @@ section h3 {
 /* About Section */
 .about-section {
   padding: 3rem 1.5rem;
-  background-color: var(--card-bg);
+  /* background-color: var(--card-bg); */
+  /* background: var(--background); */
   color: var(--text);
   text-align: center;
   max-width: 900px;
@@ -889,7 +895,7 @@ form {
   max-width: 600px;
   margin: 1rem auto 0 auto;
   padding: 1.5rem;
-  background-color: var(--form-bg);
+  background-color: var(--background-dark);
   border: 1px solid var(--form-border);
   border-radius: calc(var(--border-radius) * 1.5);
   box-shadow: var(--shadow-md);
@@ -903,7 +909,7 @@ textarea {
   border-radius: var(--border-radius);
   font-family: inherit;
   width: 100%;
-  background-color: var(--input-bg);
+  background-color: var(--background-dark);
   color: var(--text);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -939,7 +945,7 @@ button[type="submit"] {
 
 /* Footer */
 footer {
-  background-color: var(--footer-bg);
+  background-color: var(--background-dark);
   border-top: 1px solid var(--border);
   text-align: center;
   padding: 1.5rem 0;
