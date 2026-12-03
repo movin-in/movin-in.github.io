@@ -606,13 +606,6 @@ section h3 {
   margin: 4rem auto;
 }
 
-@media (max-width: 768px) {
-  .about-section {
-    padding: 0;
-    margin: 2rem auto;
-  }
-}
-
 .about-section p {
   font-size: 1.1rem;
   line-height: 1.7;
@@ -624,6 +617,17 @@ section h3 {
 
 .about-section p+p {
   margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 0;
+    margin: 3rem auto;
+  }
+
+  .about-section p {
+    padding: 0;
+  }
 }
 
 /* Features Section */
