@@ -68,7 +68,7 @@ function injectI18nHead() {
         {
           tag: 'script',
           attrs: {},
-          children: '(function(){try{var s=[\'en\',\'fr\',\'de\',\'es\',\'it\',\'pt\',\'zh\',\'ja\'];var p=new URLSearchParams(window.location.search).get(\'lang\');var l=s.indexOf(p)!==-1?p:localStorage.getItem(\'lang\');if(l&&l!==\'en\'&&s.indexOf(l)!==-1){document.documentElement.lang=l;document.documentElement.setAttribute(\'data-loading\',\'\');}}catch(e){}})();',
+          children: '(function(){try{var n=function(x){return x===\'pt\'?\'pt-pt\':x};var s=[\'en\',\'fr\',\'de\',\'es\',\'it\',\'pt-br\',\'pt-pt\',\'zh\',\'ja\',\'ko\'];var p=n(new URLSearchParams(window.location.search).get(\'lang\'));var l=s.indexOf(p)!==-1?p:n(localStorage.getItem(\'lang\'));if(l&&l!==\'en\'&&s.indexOf(l)!==-1){document.documentElement.lang=l;document.documentElement.setAttribute(\'data-loading\',\'\');}}catch(e){}})();',
           injectTo: 'head',
         },
       ]

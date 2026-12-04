@@ -30,7 +30,7 @@ This website delivers an exceptional experience even on slow mobile networks:
 
 ## Website Features (Not Movin' In Platform)
 
-- Multilingual support (English, French, German, Spanish, Portuguese, Japanese, Chinese)
+- Multilingual support (English, French, German, Spanish, Italian, Portuguese (Brazil and Portugal), Chinese, Japanese, Korean)
 - Responsive and accessible design  
 - Language switcher and dark mode toggle  
 - Demo links and contact form integration  
