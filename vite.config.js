@@ -41,7 +41,16 @@ function injectThemeHead() {
         {
           tag: 'script',
           attrs: {},
-          children: '(function(){try{var t=localStorage.getItem(\'theme\')||\'light\';document.documentElement.setAttribute(\'data-theme\',t);}catch(e){document.documentElement.setAttribute(\'data-theme\',\'light\');}})();',
+          children: `
+            (function () {
+              try {
+                var theme = localStorage.getItem('theme') || 'light'
+                document.documentElement.setAttribute('data-theme', theme)
+              } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light')
+              }
+            })()
+          `,
           injectTo: 'head',
         },
       ]
@@ -68,7 +77,21 @@ function injectI18nHead() {
         {
           tag: 'script',
           attrs: {},
-          children: '(function(){try{var n=function(x){return x===\'pt\'?\'pt-pt\':x};var s=[\'en\',\'fr\',\'de\',\'es\',\'it\',\'pt-br\',\'pt-pt\',\'zh\',\'ja\',\'ko\'];var p=n(new URLSearchParams(window.location.search).get(\'lang\'));var l=s.indexOf(p)!==-1?p:n(localStorage.getItem(\'lang\'));if(l&&l!==\'en\'&&s.indexOf(l)!==-1){document.documentElement.lang=l;document.documentElement.setAttribute(\'data-loading\',\'\');}}catch(e){}})();',
+          children: `
+            (function () {
+              try {
+                var supported = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt-pt', 'zh', 'ja', 'ko']
+                // Legacy code: old ?lang=pt links and saved preferences map to pt-pt
+                var normalize = function (lang) { return lang === 'pt' ? 'pt-pt' : lang }
+                var urlLang = normalize(new URLSearchParams(window.location.search).get('lang'))
+                var lang = supported.indexOf(urlLang) !== -1 ? urlLang : normalize(localStorage.getItem('lang'))
+                if (lang && lang !== 'en' && supported.indexOf(lang) !== -1) {
+                  document.documentElement.lang = lang
+                  document.documentElement.setAttribute('data-loading', '')
+                }
+              } catch (e) {}
+            })()
+          `,
           injectTo: 'head',
         },
       ]
